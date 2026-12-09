@@ -61,7 +61,7 @@ alert:'<path d="M32 6L59 54H5zM32 22v15"/><circle cx="32" cy="45" r="1.5"/>'
 function icon(name){return '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+(art[name]||art.plug)+'</svg>'}
 const initial=()=>({node:"start",heads:[]});
 let s=initial(),history=[];
-function advance(i){let node=engine(s),ch=node.choices[i];if(!ch)return;history.push({state:s,title:node.title,answer:ch.label});s={...s,...ch.patch,node:ch.next};render(true)}
+function advance(i){let node=engine(s),ch=node.choices[i];if(!ch)return;history.push({state:s,title:node.title,answer:ch.label});s={...s,...ch.patch,node:ch.next};if(ch.next==="gen"||ch.next==="source"){s.route=null;s.volt=null;s.mode=null;if(ch.next==="gen")s.source="gen";else s.source=null;}render(true)}
 function rewind(i){if(i<0||i>=history.length)return;s=history[i].state;history=history.slice(0,i);render(true)}
 function reset(){s=initial();history=[];render(true)}
 const categories=[["Carga",["start"]],["Fuente CFE",["source","phases","service","capacity","capacityResult"]],["Circuitos existentes",["circuits","independent","allocation","branchload","socket"]],["Power Distro / 220 V",["distro","tie","distroCheck","highvoltage"]],["Generador de renta",["gen","genRating","genSafety","genOut","genDirect","genDistro","genDistroProtection"]],["Prueba y monitoreo",["voltage","energize","loaded","monitor","done","fault","stop"]]];
